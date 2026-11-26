@@ -32,3 +32,15 @@
 ## Validering (annan agent, go/no-go)
 
 Körs med `hermes -z` (fallback: skriftlig egen hård granskning — delegate_task finns inte i den här miljön). Svar skrivs in i avsnittet nedan.
+## Validering av annan agent (2026-11-26) – NO-GO först, sedan åtgärdad
+Kritik: (1) nivå 2:s regel "den största formen" syntes inte i bilden – formerna ritades lika stora,
+så eleven kunde bara gissa; (2) ingen nivå träffade det *betydelsebärande* i BL.7-9.2.1 – appen
+tränade regler, inte vad en bild förmedlar; (3) verifieraren hade ett gyllene bräde märkt "true"
+som faktiskt gav false och en tautologisk min-kontroll.
+
+Åtgärder: storleken följer nu vikten (kvadrat störst, cirkel mellan, triangel minst) så regeln syns;
+efter varje klar nivå kommer en betydelsefråga – barnets egen bild och en omkastad variant sida vid
+sida, "vilken bild känns lugnast?", båda svaren accepteras och besvaras med vad bilden bär (ingen
+poäng, ingen dom); gyllene brädet rättat, tautologin ersatt av en riktig min-kontroll, och
+verifieraren söker nu själv lösningar (24 omstarter × 3000 drag per uppdrag) i stället för att lita
+på de sparade lösningarna.
