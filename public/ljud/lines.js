@@ -1,0 +1,23 @@
+window.__ROST = {
+ "Gör en bild som är spegelvänd om mittenlinjen.": "0294e8d9ef",
+ "Bra! Vänster sida speglar höger sida.": "aa6a180919",
+ "Spegelbild: varje form har en tvilling på andra sidan mitten.": "b8254a495e",
+ "Nivå 1 klar. Fem stjärnor!": "3f97cc5222",
+ "Låt den största formen sitta mitt i bilden.": "1e832a58e8",
+ "Bra! Den stora formen sitter i mitten.": "ba6eaa8d79",
+ "Fokus: när den stora formen sitter i mitten blir blicken dragen dit.": "f95e61bbc6",
+ "Nivå 2 klar. Fem stjärnor!": "373492eadf",
+ "Gör tre lika former på rad och låt rött möta blått.": "4358c047fa",
+ "Bra! Tre i rad, och rött möter blått.": "b20779258a",
+ "Rytm av upprepning, kontrast av färg som möts kant i kant.": "939eee59a3",
+ "Nivå 3 klar. Fem stjärnor!": "4177680d50",
+ "Alla nivåer klara! Femton stjärnor!": "ad8c799639",
+ "Kika hit.": "79f4c62de7",
+ "Vilken bild känns lugnast? Vänster eller höger?": "21bb934ec2",
+ "Den ordnade bilden känns ofta lugnast. Bra öga!": "c54357f339",
+ "Den lekfulla bilden har mer rörelse. Det finns inget rätt – olika bildkänslor!": "78757ed706",
+ "Spegelvänd om mittenlinjen": "68a5b3091f",
+ "Den största formen sitter i mitten": "c36195cda3",
+ "Tre lika former på rad": "3a89f0c876",
+ "Rött möter blått": "7d0be0ea9e"
+};

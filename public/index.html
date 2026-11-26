@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>Bildverkstan – bildkomposition, Bild åk 7–9</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Träna bildkomposition åk 7–9: Gör spegelvända bilder, sätt det stora fältet i mitten och bygg rytm med tre lika former – en regel i taget, med direkt återkoppling.">
+<meta name="theme-color" content="#FBF7EF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header id="hud">
+  <div id="hudVanster">
+    <button id="nivaKnapp" type="button" aria-label="Byt nivå">Nivå 1</button>
+    <span class="stjarna" aria-hidden="true">⭐</span><span id="stjarnText" aria-label="stjärnor i denna nivå">0</span>
+  </div>
+  <div id="prickar" aria-hidden="true"></div>
+  <button id="ljud" type="button" aria-label="Stäng av ljudet" aria-pressed="true">🔊</button>
+</header>
+<div id="framsteg" aria-hidden="true"></div>
+
+<main id="spel" hidden>
+  <section id="topp">
+    <p id="fragText" aria-live="polite">Gör en bild som är spegelvänd om mittenlinjen.</p>
+    <ul id="krav" aria-live="polite"></ul>
+  </section>
+
+  <section id="mitt">
+    <div id="brett" role="grid" aria-label="Bildrutor, 6 kolumner och 4 rader"></div>
+    <div id="lada">
+      <p class="ladaRubrik">Form</p>
+      <div id="formVal" role="group" aria-label="Välj form"></div>
+      <p class="ladaRubrik">Färg</p>
+      <div id="fargVal" role="group" aria-label="Välj färg"></div>
+    </div>
+  </section>
+
+  <div id="botten">
+    <div id="regelRad" aria-live="polite"></div>
+  </div>
+</main>
+
+<section id="startskarm">
+  <div class="start-inner">
+    <h1>Bildverkstan</h1>
+    <p class="ingress">Bygg bilder på allvar: välj former och färger och placera dem i rutan –
+      en kompositionsregel i taget.</p>
+    <ul class="sa-funkar">
+      <li>Nivå 1: gör bilden spegelvänd – vänster sida speglar höger.</li>
+      <li>Nivå 2: låt den största formen sitta mitt i bilden.</li>
+      <li>Nivå 3: tre lika former på rad, och rött som möter blått.</li>
+      <li>Tryck på en form, sedan i rutan. Tryck på en lagd form för att ta bort den.
+        Kriterierna bockas av med ✓ när bilden uppfyller dem.</li>
+    </ul>
+    <button id="play" type="button">Spela</button>
+    <details class="larare">
+      <summary>För lärare</summary>
+      <p><strong>Ämne och år:</strong> Bild (Kreativt), åk 7–9. Tre nivåer med fem uppdrag var,
+        cirka fem minuter per runda. Ingen tid, inga liv, inget går förlorat.</p>
+      <p><strong>Lgr22:</strong> BL.7-9.2.1 – ”Former, färger och bildkompositioner samt deras
+        betydelsebärande egenskaper och hur dessa kan användas i bildskapande arbete.”
+        (Skolverket, centralt innehåll Bild åk 7–9.)</p>
+      <p>Reglerna är geometriska i bilden själv och kontrolleras av <code>verify.cjs</code> mot
+        oberoende omräkning: spegelvändhet kolumn för kolumn, tyngdpunkt i mittfältet,
+        tre lika former på rad och rött mot blått kant i kant. Varje uppdrag har en egen
+        lösning som bevisar att det går att klara.</p>
+      <p>Ingen inloggning, ingen reklam, inga länkar ut, inga uppgifter om barn sparas.</p>
+    </details>
+  </div>
+</section>
+
+<div id="fordom" hidden>
+  <div class="fordom-inner">
+    <p id="fordomFraga" aria-live="polite">Vilken bild känns lugnast? Vänster eller höger?</p>
+    <div class="fordomPar">
+      <button id="fordomVanster" type="button" class="fordomVal">
+        <span class="mini" data-side="v" aria-hidden="true"></span>
+        <span class="fordomPil" aria-hidden="true">←</span>
+        <span class="fordomOrd">Vänster</span>
+      </button>
+      <button id="fordomHoger" type="button" class="fordomVal">
+        <span class="mini" data-side="h" aria-hidden="true"></span>
+        <span class="fordomPil" aria-hidden="true">→</span>
+        <span class="fordomOrd">Höger</span>
+      </button>
+    </div>
+    <p id="fordomSvar" aria-live="polite"></p>
+  </div>
+</div>
+
+<div id="klart" hidden>
+  <div class="klart-inner">
+    <p id="klartStjarnor" class="klart-stjarnor">⭐</p>
+    <h2 id="klartTitel">Nivå 1 klar!</h2>
+    <p id="klartText"></p>
+    <button id="klartKnapp" type="button">Nästa nivå</button>
+    <button id="klartIgen" type="button" class="svag">Spela nivån igen</button>
+  </div>
+</div>
+
+<div id="nivaValj" hidden>
+  <div class="klart-inner">
+    <h2>Välj nivå</h2>
+    <div class="nivaKnappar">
+      <button type="button" data-niva="1">Nivå 1</button>
+      <button type="button" data-niva="2">Nivå 2</button>
+      <button type="button" data-niva="3">Nivå 3</button>
+    </div>
+    <button id="stangNiva" type="button" class="svag">Stäng</button>
+  </div>
+</div>
+
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.com/kotten.js" defer></script>
+</body>
+</html>
