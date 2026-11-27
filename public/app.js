@@ -32,13 +32,7 @@
   function tal(text) {          // tala: mp3 först, webbläsarens röst som reserv
     if (!S.ljud || !text) return;
     if (window.__rost && window.__rost(text)) return;
-    if ("speechSynthesis" in window) {           // nu: kopplas aldrig av bart
-      try {
-        var u = new SpeechSynthesisUtterance(text);
-        u.lang = "sv-SE"; u.rate = 0.98;
-        window.speechSynthesis.speak(u);
-      } catch (e) {}
-    }
+    
   }
   function blipp(freq, dur) {
     if (!S.ljud) return;
@@ -413,7 +407,7 @@
     this.setAttribute("aria-label", S.ljud ? "Stäng av ljudet" : "Slå på ljudet");
     if (!S.ljud) {
       if (window.__rostStopp) window.__rostStopp();
-      if ("speechSynthesis" in window) try { window.speechSynthesis.cancel(); } catch (e) {}
+      window.__rostStopp();
       rapportera("sound_off");
     }
   });
