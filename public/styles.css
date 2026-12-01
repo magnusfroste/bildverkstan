@@ -146,7 +146,7 @@ body { display: flex; flex-direction: column; }
 #startskarm {
   position: fixed; inset: 0; background: var(--papper); z-index: 20;
   overflow-y: auto; display: flex; align-items: flex-start; justify-content: center;
-  padding: clamp(16px, 4vh, 48px) 20px calc(24px + env(safe-area-inset-bottom));
+  padding: calc(88px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom)); }
 }
 .start-inner { max-width: 680px; width: 100%; }
 h1 { margin: 6px 0 4px; font-size: clamp(30px, 5vw, 44px); color: var(--accent); }
