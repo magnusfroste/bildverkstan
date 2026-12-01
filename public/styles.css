@@ -234,3 +234,5 @@ h1 { margin: 6px 0 4px; font-size: clamp(30px, 5vw, 44px); color: var(--accent);
   * { animation: none !important; transition: none !important; }
   .cell.tips::after, .cell.guptips::after { animation: none !important; opacity: 1; }
 }
+/* Kottens horn: innehallet i spelvyn borjar under de 80 x 80 px kotten har */
+#spel { padding-top: 22px; }
