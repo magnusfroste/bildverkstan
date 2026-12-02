@@ -236,3 +236,7 @@ h1 { margin: 6px 0 4px; font-size: clamp(30px, 5vw, 44px); color: var(--accent);
 }
 /* Kottens horn: innehallet i spelvyn borjar under de 80 x 80 px kotten har */
 #spel { padding-top: 22px; }
+
+/* Voice credit on the start screen (Skolappar's standard): small, muted, bottom right */
+.rost-kredit{font-size:11px;opacity:.55;text-align:right;align-self:stretch;width:100%;margin:6px 0 0;line-height:1.3}
+@media (max-width:600px){.rost-kredit{font-size:10px}}
